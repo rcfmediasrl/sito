@@ -34,15 +34,18 @@ const targets=$$('.section-label,.intro h2,.intro-copy>*,.services-head>*,.servi
 targets.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*90+'ms')});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(t=>io.observe(t))}else targets.forEach(t=>t.classList.add('in'));
 
-// modulo contatti: invio reale a contact.php, con fallback mailto
-const form=$('#contact-form'),status=$('#form-status'),btn=$('button[type=submit]',form),label=btn.firstChild;
-$('#ts').value=Date.now();
-const say=(ok,html)=>{status.className='form-status '+(ok?'ok':'err');status.innerHTML=html;status.hidden=false;status.scrollIntoView({block:'nearest',behavior:'smooth'})};
-form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;
- const f=form.elements,fallback=`mailto:direzione@infogeneralsolutions.it?subject=${encodeURIComponent('Richiesta dal sito - '+f.service.value)}&body=${encodeURIComponent(`Nome: ${f.name.value}\nEmail: ${f.email.value}\n\n${f.message.value}`)}`;
- btn.disabled=true;btn.classList.add('loading');label.textContent='Invio in corso… ';status.hidden=true;
- try{const r=await fetch('contact.php',{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});const j=await r.json();
-  if(j.ok){say(true,'<strong>✓ '+j.message+'</strong>');form.reset();$('#ts').value=Date.now()}else say(false,j.message)}
- catch(_){say(false,`Non siamo riusciti a inviare il modulo. <a href="${fallback}">Scrivici dal tuo programma di posta</a> oppure chiamaci.`)}
- btn.disabled=false;btn.classList.remove('loading');label.textContent='Invia richiesta '});
+// GitHub Pages è statico: il modulo apre un'email, non invia dati a un server.
+const form=$('#contact-form');
+if(form){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    const f=form.elements;
+    const subject='Richiesta dal sito - '+f.service.value;
+    const body=`Nome: ${f.name.value}\nEmail: ${f.email.value}\nServizio: ${f.service.value}\n\n${f.message.value}`;
+    window.location.href='mailto:direzione@infogeneralsolutions.it?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    const status=$('#form-status');
+    if(status){status.hidden=false;status.textContent='Si aprirà il programma di posta per inviare la richiesta. L’invio sarà completato solo dopo aver premuto Invia nella tua email.';}
+  });
+}
 })();
