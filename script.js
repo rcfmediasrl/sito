@@ -10,13 +10,24 @@ addEventListener('resize',()=>{if(innerWidth>900)setMenu(false)});
 $('#year').textContent=new Date().getFullYear();
 
 // header + barra di avanzamento + parallax
-const bar=$('.progress'),hero=$('.hero-image'),photo=$('.feature-photo');let tick=false;
+const bar=$('.progress'),photo=$('.feature-photo');let tick=false;
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  header.classList.toggle('scrolled',y>30);bar.style.transform=`scaleX(${h>0?y/h:0})`;
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){if(y<innerHeight*1.2)hero.style.transform=`translate3d(0,${y*.18}px,0) scale(1.08)`;
-  const r=photo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)photo.style.backgroundPositionY=`calc(47% + ${(r.top/innerHeight)*-40}px)`}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=photo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)photo.style.backgroundPositionY=`calc(47% + ${(r.top/innerHeight)*-40}px)`}
  tick=false};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+
+// Slideshow Roma / Milano: autoplay, controlli manuali, pausa, rispetto riduzione movimento.
+const slides=$$('.hero-slide'),pickers=$$('.slide-picker'),pause=$('.slide-pause');
+let currentSlide=0, slideTimer=null, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const showSlide=(idx)=>{currentSlide=(idx+slides.length)%slides.length;slides.forEach((s,i)=>{const a=i===currentSlide;s.classList.toggle('is-active',a);s.setAttribute('aria-hidden',String(!a))});pickers.forEach((b,i)=>{b.classList.toggle('active',i===currentSlide);if(i===currentSlide)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})};
+const stopTimer=()=>{if(slideTimer){clearInterval(slideTimer);slideTimer=null}};
+const startTimer=()=>{stopTimer();if(!paused && !document.hidden)slideTimer=setInterval(()=>showSlide(currentSlide+1),6500)};
+pickers.forEach(b=>b.addEventListener('click',()=>{showSlide(Number(b.dataset.slide));startTimer()}));
+if(pause){pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Riprendi lo slideshow':'Metti in pausa lo slideshow');startTimer()})}
+document.addEventListener('visibilitychange',startTimer);
+showSlide(0);startTimer();
 
 // reveal allo scroll
 const targets=$$('.section-label,.intro h2,.intro-copy>*,.services-head>*,.service-card,.feature-copy>*,.value,.statement .container>*,.contact-grid>div>*,.contact-details>div');
