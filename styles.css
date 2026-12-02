@@ -248,3 +248,60 @@ body{background:#fff;color:var(--ink)}
  .service-card,.service-cover img,.location,.nav-cta,.btn{transition:none!important;}
  .indicator-track>span.fill-animate{animation:none!important;width:100%;}
 }
+
+
+/* Revisione editoriale — maggiore contrasto hero e NCC davvero non operativo */
+.hero-slide{filter:grayscale(1) contrast(1.16) brightness(.89)!important;}
+.hero-shade{
+ background:linear-gradient(90deg,rgba(251,250,247,.90) 0%,rgba(251,250,247,.82) 27%,rgba(251,250,247,.54) 46%,rgba(251,250,247,.12) 76%,rgba(251,250,247,.02) 100%),linear-gradient(0deg,rgba(251,250,247,.25),transparent 25%)!important;
+}
+.hero h1{color:#162635!important;}
+.hero-content>p{color:#263b4b!important;}
+.services-head p{max-width:460px;line-height:1.75;color:#4a5861;}
+
+/* NCC: deliberately inactive preview, no hover lift or interaction cue */
+.service-upcoming,.service-upcoming.rv.in{
+ background:#f0f1f1!important;
+ border:1px solid #dfe2e4!important;
+ box-shadow:0 6px 24px rgba(27,39,50,.035)!important;
+ cursor:default;
+}
+.service-upcoming .service-body,.service-upcoming:hover .service-body,.service-upcoming:focus-within .service-body{
+ background:#f0f1f1!important;
+}
+.service-upcoming .service-cover{background:#e2e4e6;}
+.service-upcoming .service-cover img,
+.service-upcoming:hover .service-cover img{
+ filter:grayscale(1) contrast(.82) brightness(1.09)!important;
+ opacity:.60!important;
+ transform:none!important;
+ transition:none!important;
+}
+.service-upcoming .coming-label{
+ background:#e4e8ec!important;
+ color:#556675!important;
+ border:1px solid #d3dae0!important;
+ box-shadow:none!important;
+ letter-spacing:.12em;
+}
+.service-upcoming h3,.service-upcoming:hover h3{color:#59636d!important;}
+.service-upcoming p,.service-upcoming:hover p{color:#737e87!important;}
+.service-upcoming .card-top,.service-upcoming:hover .card-top{color:#87929c!important;}
+.service-upcoming .service-symbol,.service-upcoming:hover .service-symbol{opacity:.25!important;transform:none!important;}
+.service-upcoming .upcoming-line,.service-upcoming:hover .upcoming-line{
+ color:#647381!important;
+ border-top-color:#d4dbe0!important;
+}
+.service-upcoming:hover,.service-upcoming:focus-within,.service-upcoming.rv.in:hover{
+ transform:none!important;
+ background:#f0f1f1!important;
+ border-color:#dfe2e4!important;
+ box-shadow:0 6px 24px rgba(27,39,50,.035)!important;
+}
+.service-upcoming::before,.service-upcoming:hover::before{transform:scaleX(0)!important;}
+@media (max-width:900px){
+ .hero-shade{background:linear-gradient(90deg,rgba(251,250,247,.90) 0%,rgba(251,250,247,.76) 44%,rgba(251,250,247,.24) 100%)!important;}
+}
+@media (max-width:600px){
+ .hero-shade{background:linear-gradient(90deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.85) 58%,rgba(251,250,247,.50) 100%)!important;}
+}
