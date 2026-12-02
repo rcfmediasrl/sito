@@ -30,7 +30,7 @@ const showSlide=(idx)=>{
  if(count)count.textContent=String(currentSlide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  if(fill){fill.classList.remove('fill-animate');void fill.offsetWidth;if(!reduced&&!document.hidden)fill.classList.add('fill-animate')}
 };
-const startTimer=()=>{if(slideTimer)clearInterval(slideTimer);slideTimer=null;if(!reduced&&!document.hidden&&slides.length>1)slideTimer=setInterval(()=>showSlide(currentSlide+1),6500)};
+const startTimer=()=>{if(slideTimer)clearInterval(slideTimer);slideTimer=null;if(!reduced&&!document.hidden&&slides.length>1)slideTimer=setInterval(()=>showSlide(currentSlide+1),7400)};
 addEventListener('visibilitychange',()=>{startTimer();showSlide(currentSlide)});
 showSlide(0);startTimer();
 
