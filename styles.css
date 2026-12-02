@@ -433,3 +433,33 @@ body{background:#fff;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
  .card-top .service-arrow{transition:none!important;transform:none!important;}
 }
+
+
+/* ===== Refinement: uniform service images + footer hero ===== */
+:root{--gs-navy:#2b6fb3;}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;}
+.service-card,.service-upcoming{display:flex;flex-direction:column;height:100%;min-height:0;}
+.service-cover{height:248px !important;min-height:248px !important;max-height:248px !important;overflow:hidden;background:#e5e5e1;}
+.service-cover img{width:100%;height:100%;display:block;object-fit:cover !important;object-position:center center !important;filter:grayscale(1);}
+.service-card:hover .service-cover img,.service-card:focus-within .service-cover img{transform:scale(1.035);}
+.service-body{min-height:300px !important;display:flex;flex-direction:column;}
+.service-body a{margin-top:auto;}
+.service-card p,.service-upcoming p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.service-upcoming .service-cover img{filter:grayscale(1) brightness(1.03);}
+@media(max-width:900px){.service-cover{height:228px !important;min-height:228px !important;max-height:228px !important;}.service-body{min-height:315px !important;}}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr;}.service-cover{height:230px !important;min-height:230px !important;max-height:230px !important;}.service-body{min-height:0 !important;}}
+
+.footer{background:#0f1318;color:#fff;border-top:0;}
+.footer-top--hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(7,10,14,.86) 0%,rgba(7,10,14,.70) 44%,rgba(7,10,14,.45) 100%),url('assets/roma-colosseo.png') center 40%/cover no-repeat;border-radius:18px;padding:34px 34px;min-height:180px;align-items:flex-end;margin-bottom:20px;}
+.footer-top--hero::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);border-radius:18px;pointer-events:none;}
+.footer-top--hero>*{position:relative;z-index:1;}
+.footer-brand{display:grid;gap:8px;}
+.footer-kicker{font-size:11px;letter-spacing:.18em;font-weight:800;color:#c7d6ea;}
+.footer-brand strong{font-size:clamp(24px,2.3vw,34px);line-height:1.05;letter-spacing:-.03em;max-width:320px;}
+.footer-top>p{max-width:340px;color:rgba(255,255,255,.86);font-size:12px;letter-spacing:.14em;line-height:1.7;text-align:center;margin:0 auto;}
+.footer-top>a{display:inline-flex;align-items:center;justify-content:center;min-width:132px;padding:15px 18px;border-radius:999px;background:rgba(255,255,255,.10);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#fff;}
+.footer-top>a:hover{background:var(--gs-navy);color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.10);padding-top:24px;color:rgba(255,255,255,.72);}
+.footer .legal-links a,.footer .legal-links button{color:#fff;}
+@media(max-width:900px){.footer-top--hero{align-items:flex-start;gap:18px;padding:28px 24px;min-height:0;background-position:center center;}.footer-top>p{text-align:left;margin:0;}}
+@media(max-width:600px){.footer-top--hero{border-radius:14px;padding:24px 18px;}.footer-brand strong{max-width:none;}.footer-top>a{width:100%;}}
