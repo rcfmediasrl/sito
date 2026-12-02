@@ -476,3 +476,13 @@ body{background:#fff;color:var(--ink)}
 .footer-top--hero .footer-logo{display:block!important;flex:0 0 84px;width:84px!important;height:84px!important;object-fit:contain!important;border:0!important;border-radius:50%!important;box-shadow:0 8px 26px rgba(0,0,0,.24)!important;}
 @media(max-width:900px){.service-grid .service-card .service-cover{height:228px!important;min-height:228px!important;max-height:228px!important;}}
 @media(max-width:600px){.service-grid .service-card .service-cover{height:230px!important;min-height:230px!important;max-height:230px!important;}.footer-top--hero .footer-brand{align-items:center;}.footer-top--hero .footer-logo{width:72px!important;height:72px!important;flex-basis:72px;}}
+
+/* Uniform service visuals, including mobile art direction for security */
+.service-grid{align-items:stretch;}
+.service-card{height:100%;}
+.service-card .service-cover{width:100%;height:248px !important;min-height:248px !important;max-height:248px !important;aspect-ratio:auto !important;overflow:hidden;}
+.service-card .service-cover picture{display:block;width:100%;height:100%;}
+.service-card .service-cover img{display:block;width:100%;height:100%;object-fit:cover !important;object-position:center center !important;}
+.service-card:first-child .service-cover img{object-position:center 44% !important;}
+@media (max-width:900px){.service-card .service-cover{height:228px !important;min-height:228px !important;max-height:228px !important;}}
+@media (max-width:600px){.service-card .service-cover{height:230px !important;min-height:230px !important;max-height:230px !important;}.service-card:first-child .service-cover img{object-position:center 42% !important;}}
