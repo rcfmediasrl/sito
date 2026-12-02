@@ -1,0 +1,10 @@
+Verifica tecnica: 2 dicembre 2026.
+- Homepage: nessun tracker esterno presente nel pacchetto; avviso informativo tecnico anziché richiesta di consensi inesistenti.
+- localStorage gs_cookie_notice_v2 salva solo il timestamp di chiusura; non imposta cookie marketing.
+- GitHub Pages registra gli IP dei visitatori a fini di sicurezza secondo GitHub Docs.
+- Modulo contatti: mailto, non invia automaticamente né salva nel sito.
+- Privacy Policy da completare: ragione sociale, P.IVA/C.F., DPO se nominato, tempi di conservazione, destinatari/trasferimenti.
+- Assicurarsi che non vengano iniettati script o embed aggiuntivi dopo il deploy.
+- Il sito non è integrato con iubenda e non offre registro consensi o certificazione.
+- Avvertenza hosting: le condizioni di GitHub Pages limitano l'uso come hosting gratuito di un sito destinato principalmente a transazioni commerciali; verificare idoneità d'uso.
+- Milano: originale 756x327; la versione 2016x872 deriva da ridimensionamento e nitidezza, NON da nuova foto nativa ad alta risoluzione. Sostituire preferibilmente con foto originale >= 2000px autorizzata.

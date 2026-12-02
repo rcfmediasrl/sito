@@ -1,94 +1,56 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const body = document.body;
-  const navToggle = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('.nav');
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const toggle=$('.menu-toggle'),nav=$('.nav'),header=$('.header');
+const setMenu=o=>{nav.classList.toggle('open',o);toggle.setAttribute('aria-expanded',String(o));toggle.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');document.body.classList.toggle('menu-open',o)};
+toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+$$('a',nav).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('resize',()=>{if(innerWidth>900)setMenu(false)});
+$('#year').textContent=new Date().getFullYear();
 
-  if (navToggle && nav) {
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      nav.classList.toggle('is-open');
-      body.classList.toggle('menu-open');
-    });
+// header + barra di avanzamento + parallax
+const bar=$('.progress'),photo=$('.feature-photo');let tick=false;
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ header.classList.toggle('scrolled',y>30);bar.style.transform=`scaleX(${h>0?y/h:0})`;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=photo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)photo.style.backgroundPositionY=`calc(47% + ${(r.top/innerHeight)*-40}px)`}
+ tick=false};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('is-open');
-        body.classList.remove('menu-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
 
-  const slides = Array.from(document.querySelectorAll('.hero__slide'));
-  const dots = Array.from(document.querySelectorAll('.hero__dot'));
-  let currentSlide = 0;
+// Slideshow ambientale automatico, senza controlli di selezione manuale.
+const slides=$$('.hero-slide'), city=$('#hero-city'), count=$('#hero-slide-number'), fill=$('#hero-indicator-fill');
+let currentSlide=0, slideTimer=null;
+const slideNames=['ROMA · COLOSSEO','MILANO · DUOMO'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const showSlide=(idx)=>{
+ currentSlide=(idx+slides.length)%slides.length;
+ slides.forEach((s,i)=>{const a=i===currentSlide;s.classList.toggle('is-active',a);s.setAttribute('aria-hidden',String(!a))});
+ if(city)city.textContent=slideNames[currentSlide]||'';
+ if(count)count.textContent=String(currentSlide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ if(fill){fill.classList.remove('fill-animate');void fill.offsetWidth;if(!reduced&&!document.hidden)fill.classList.add('fill-animate')}
+};
+const startTimer=()=>{if(slideTimer)clearInterval(slideTimer);slideTimer=null;if(!reduced&&!document.hidden&&slides.length>1)slideTimer=setInterval(()=>showSlide(currentSlide+1),6500)};
+addEventListener('visibilitychange',()=>{startTimer();showSlide(currentSlide)});
+showSlide(0);startTimer();
 
-  if (slides.length > 1) {
-    const showSlide = index => {
-      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
-      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
-      currentSlide = index;
-    };
+// reveal allo scroll
+const targets=$$('.section-label,.intro h2,.intro-copy>*,.services-head>*,.service-card,.feature-copy>*,.value,.statement .container>*,.locations-grid>*,.contact-grid>div>*,.contact-details>div');
+targets.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*90+'ms')});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(t=>io.observe(t))}else targets.forEach(t=>t.classList.add('in'));
 
-    setInterval(() => {
-      const next = (currentSlide + 1) % slides.length;
-      showSlide(next);
-    }, 5500);
-  }
-
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    reveals.forEach(el => observer.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('is-visible'));
-  }
-
-  const form = document.getElementById('contactForm');
-  const feedback = document.getElementById('formFeedback');
-  if (form) {
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.checkValidity()) {
-        if (feedback) feedback.textContent = 'Compila correttamente i campi obbligatori e accetta la privacy policy.';
-        form.reportValidity();
-        return;
-      }
-
-      const data = new FormData(form);
-      const nome = data.get('nome')?.toString().trim() || '';
-      const email = data.get('email')?.toString().trim() || '';
-      const telefono = data.get('telefono')?.toString().trim() || '';
-      const citta = data.get('citta')?.toString().trim() || '';
-      const messaggio = data.get('messaggio')?.toString().trim() || '';
-
-      const subject = encodeURIComponent(`Richiesta contatto sito web - ${nome}`);
-      const bodyLines = [
-        `Nome: ${nome}`,
-        `Email: ${email}`,
-        `Telefono: ${telefono || 'Non indicato'}`,
-        `Città: ${citta || 'Non indicata'}`,
-        '',
-        'Messaggio:',
-        messaggio
-      ];
-
-      const body = encodeURIComponent(bodyLines.join('\n'));
-      const mailto = `mailto:direzione@infogeneralsolutions.it?subject=${subject}&body=${body}`;
-
-      if (feedback) feedback.textContent = 'Apertura del tuo client email in corso…';
-      window.location.href = mailto;
-    });
-  }
-});
+// GitHub Pages è statico: il modulo apre un'email, non invia dati a un server.
+const form=$('#contact-form');
+if(form){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    const f=form.elements;
+    const subject='Richiesta dal sito - '+f.service.value;
+    const body=`Nome: ${f.name.value}\nEmail: ${f.email.value}\nServizio: ${f.service.value}\n\n${f.message.value}`;
+    window.location.href='mailto:direzione@infogeneralsolutions.it?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    const status=$('#form-status');
+    if(status){status.hidden=false;status.textContent='Si aprirà il programma di posta per inviare la richiesta. L’invio sarà completato solo dopo aver premuto Invia nella tua email.';}
+  });
+}
+})();

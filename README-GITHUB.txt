@@ -1,18 +1,12 @@
-GENERAL SOLUTIONS - PACCHETTO GITHUB PAGES
+GENERAL SOLUTIONS — LIGHT MODERN EDITION (2026)
 
-Contenuto principale:
-- index.html
-- privacy.html
-- cookie.html
-- styles.css
-- script.js
-- consent.js
-- cartella assets/
-- file CNAME
-- file .nojekyll
+Pensato per GitHub Pages (hosting statico).
+Per pubblicare: estrai lo ZIP e carica il CONTENUTO della cartella nella root del repository pubblicato.
+Conserva CNAME e .nojekyll.
 
-Note tecniche:
-- Questo pacchetto è pensato per GitHub Pages.
-- Non utilizza PHP né .htaccess.
-- Il modulo contatti è compatibile con hosting statico: apre il client email dell'utente con messaggio precompilato.
-- Il banner cookie utilizza solo localStorage per ricordare la chiusura dell'informativa.
+La versione usa immagini originali generate per l'header e i servizi (non scaricate dal web).
+Slideshow Roma/Milano automatico senza possibilità di scegliere manualmente la foto.
+Modulo contatti: apertura del programma email (mailto), NON invio automatico lato server.
+Privacy e Cookie Policy: bozze tecniche da completare con dati societari e verifica legale prima dell'uso definitivo.
+
+Verificare il funzionamento del dominio e HTTPS in Settings > Pages.
