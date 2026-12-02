@@ -305,3 +305,68 @@ body{background:#fff;color:var(--ink)}
 @media (max-width:600px){
  .hero-shade{background:linear-gradient(90deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.85) 58%,rgba(251,250,247,.50) 100%)!important;}
 }
+
+/* Correzione finale: titolo servizi e descrizione nello stesso blocco editoriale */
+.services .services-head {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  max-width:860px!important;
+  margin:32px 0 42px!important;
+}
+.services .services-head h2 {
+  margin:0!important;
+  font-size:clamp(30px,4.2vw,58px)!important;
+  letter-spacing:-.045em!important;
+  line-height:1.10!important;
+  text-wrap:balance;
+}
+.services .services-head p {
+  margin:0!important;
+  max-width:680px!important;
+  font-size:clamp(15px,1.35vw,17px)!important;
+  line-height:1.65!important;
+  color:#53616d!important;
+  text-wrap:pretty;
+}
+@media(max-width:680px){
+  .services .services-head {gap:14px!important;margin:24px 0 30px!important;}
+  .services .services-head h2 {font-size:clamp(29px,8vw,40px)!important;}
+}
+
+/* FIX FOTO SICUREZZA — 02/12/2026
+   Mostra il fotogramma completo: nessuna testa o figura tagliata,
+   anche durante hover e su schermi piccoli. */
+.service-grid > .service-card:first-child .service-cover {
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  background: #e9e9e6 !important;
+}
+.service-grid > .service-card:first-child .service-cover img,
+.service-grid > .service-card:first-child:hover .service-cover img,
+.service-grid > .service-card:first-child:focus-within .service-cover img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  filter: grayscale(1) contrast(1.05) !important;
+}
+/* La foto ritorna anche nell'area approccio: mantiene l'intera inquadratura. */
+.feature .feature-photo {
+  background-image: url('assets/sicurezza-eventi.png') !important;
+  background-color: #1d2024 !important;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width: 620px) {
+  .service-grid > .service-card:first-child .service-cover {
+    aspect-ratio: 4 / 3 !important;
+  }
+  .feature .feature-photo {
+    min-height: 430px !important;
+  }
+}
