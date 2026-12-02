@@ -486,3 +486,39 @@ body{background:#fff;color:var(--ink)}
 .service-card:first-child .service-cover img{object-position:center 44% !important;}
 @media (max-width:900px){.service-card .service-cover{height:228px !important;min-height:228px !important;max-height:228px !important;}}
 @media (max-width:600px){.service-card .service-cover{height:230px !important;min-height:230px !important;max-height:230px !important;}.service-card:first-child .service-cover img{object-position:center 42% !important;}}
+
+
+/* FIX DEFINITIVO FOTO SICUREZZA — niente barre nere o margini bianchi.
+   Manteniamo altezza identica a tutte le altre schede. */
+.service-grid > .service-card:first-child .service-cover,
+.service-grid > .service-card:first-child:hover .service-cover,
+.service-grid > .service-card:first-child:focus-within .service-cover {
+  display:block !important; height:248px !important; min-height:248px !important; max-height:248px !important;
+  width:100% !important; aspect-ratio:auto !important; background:transparent !important; overflow:hidden !important;
+}
+.service-grid > .service-card:first-child .service-cover picture {
+  display:block !important; width:100% !important; height:100% !important;
+}
+.service-grid > .service-card:first-child .service-cover img,
+.service-grid > .service-card:first-child:hover .service-cover img,
+.service-grid > .service-card:first-child:focus-within .service-cover img {
+  display:block !important; width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:50% 50% !important;
+  transform:none !important; filter:grayscale(1) contrast(1.035) !important;
+}
+.feature .feature-photo {
+  background-image:url('assets/sicurezza-approccio.webp') !important;
+  background-size:cover !important; background-position:50% 48% !important;
+  background-repeat:no-repeat !important; background-color:#202020 !important;
+  filter:grayscale(1) !important;
+}
+@media (max-width:900px) {
+  .service-grid > .service-card:first-child .service-cover,
+  .service-grid > .service-card:first-child:hover .service-cover {height:228px !important; min-height:228px !important; max-height:228px !important;}
+  .feature .feature-photo {background-position:50% 43% !important;}
+}
+@media (max-width:600px) {
+  .service-grid > .service-card:first-child .service-cover,
+  .service-grid > .service-card:first-child:hover .service-cover {height:230px !important; min-height:230px !important; max-height:230px !important;}
+  .feature .feature-photo {background-position:50% 37% !important;}
+}
