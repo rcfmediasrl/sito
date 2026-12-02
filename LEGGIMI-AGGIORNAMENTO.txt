@@ -1,0 +1,11 @@
+GENERAL SOLUTIONS — REVISIONE HERO, SERVIZI, NCC
+
+Aggiornamenti:
+- Header meno illuminato, con fotografie maggiormente leggibili.
+- Testata Servizi riscritta in modo più professionale e pertinente.
+- NCC volutamente attenuato e senza animazioni hover, per comunicare che non è operativo.
+- Palette light + navy invariata.
+
+Per aggiornare il sito già pubblicato su GitHub Pages è sufficiente caricare index.html e styles.css nella radice del repository e confermare il commit. Non modificare CNAME o .nojekyll.
+
+Nota: la configurazione email resta mailto e le informative legali richiedono completamento dei dati societari.
