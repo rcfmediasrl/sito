@@ -39,6 +39,18 @@ const targets=$$('.section-label,.intro h2,.intro-copy>*,.services-head>*,.servi
 targets.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*90+'ms')});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(t=>io.observe(t))}else targets.forEach(t=>t.classList.add('in'));
 
+// Le frecce e i link CTA selezionano il servizio prima di scorrere al form.
+$$('a[data-service]').forEach(link=>link.addEventListener('click',()=>{
+ const select=$('#service');
+ if(select){
+   const service=link.getAttribute('data-service');
+   if([...select.options].some(option=>option.value===service || option.textContent.trim()===service)){
+     select.value=service;
+     select.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+ }
+}));
+
 // GitHub Pages è statico: il modulo apre un'email, non invia dati a un server.
 const form=$('#contact-form');
 if(form){
