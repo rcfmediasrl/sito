@@ -1,1 +1,3 @@
 Versione per GitHub Pages. Carica i file nella root del branch pubblicato. Conserva CNAME (generalsolutions.it). PHP e .htaccess non sono supportati da GitHub Pages. Il modulo apre il client email, non invia automaticamente. Verificare GDPR e DNS/HTTPS prima del lancio.
+
+AGGIORNAMENTO NAVY: contrasto degli stati hover ripristinato, fascia scorrevole dell'header più scura, accenti blu navy al posto del rosso.
