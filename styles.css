@@ -610,3 +610,38 @@ body{background:#fff;color:var(--ink)}
 .footer-company{font-size:11px;line-height:1.75;letter-spacing:.02em;overflow-wrap:anywhere;}
 .footer-company a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
 .contact-details span{display:block;overflow-wrap:anywhere;line-height:1.55;}
+
+
+/* Footer: link legali e comando cookie allineati e leggibili */
+.footer-bottom .legal-links {
+  display:flex !important;
+  flex-wrap:wrap;
+  gap:10px 20px;
+  align-items:center !important;
+  align-self:center;
+  justify-content:flex-start;
+  line-height:1.5;
+}
+.footer-bottom .legal-links > a,
+.footer-bottom .legal-links > button {
+  display:inline-flex !important;
+  align-items:center !important;
+  box-sizing:border-box;
+  margin:0 !important;
+  padding:0 !important;
+  font:inherit;
+  font-size:11px !important;
+  font-weight:600;
+  letter-spacing:.02em;
+  line-height:1.5 !important;
+  min-height:24px;
+  border:0;
+  background:transparent;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  vertical-align:middle;
+}
+@media (max-width:600px) {
+  .footer-bottom .legal-links {gap:8px 18px;align-self:start;}
+}
