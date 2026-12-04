@@ -13,7 +13,7 @@ $('#year').textContent=new Date().getFullYear();
 const bar=$('.progress'),photo=$('.feature-photo');let tick=false;
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  header.classList.toggle('scrolled',y>30);bar.style.transform=`scaleX(${h>0?y/h:0})`;
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=photo.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)photo.style.backgroundPositionY=`calc(47% + ${(r.top/innerHeight)*-40}px)`}
+ /* La foto approccio usa un elemento img a riempimento, senza parallax di background. */
  tick=false};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
@@ -51,18 +51,6 @@ $$('a[data-service]').forEach(link=>link.addEventListener('click',()=>{
  }
 }));
 
-// GitHub Pages è statico: il modulo apre un'email, non invia dati a un server.
-const form=$('#contact-form');
-if(form){
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    if(!form.reportValidity())return;
-    const f=form.elements;
-    const subject='Richiesta dal sito - '+f.service.value;
-    const body=`Nome: ${f.name.value}\nEmail: ${f.email.value}\nServizio: ${f.service.value}\n\n${f.message.value}`;
-    window.location.href='mailto:direzione@infogeneralsolutions.it?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    const status=$('#form-status');
-    if(status){status.hidden=false;status.textContent='Si aprirà il programma di posta per inviare la richiesta. L’invio sarà completato solo dopo aver premuto Invia nella tua email.';}
-  });
-}
+// Il form utilizza una normale POST verso FormSubmit. Non bloccare l'invio.
+// La validazione dei campi obbligatori è gestita dal browser (HTML5).
 })();
