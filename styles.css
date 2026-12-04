@@ -486,3 +486,127 @@ body{background:#fff;color:var(--ink)}
 .service-card:first-child .service-cover img{object-position:center 44% !important;}
 @media (max-width:900px){.service-card .service-cover{height:228px !important;min-height:228px !important;max-height:228px !important;}}
 @media (max-width:600px){.service-card .service-cover{height:230px !important;min-height:230px !important;max-height:230px !important;}.service-card:first-child .service-cover img{object-position:center 42% !important;}}
+
+
+/* FIX DEFINITIVO FOTO SICUREZZA — niente barre nere o margini bianchi.
+   Manteniamo altezza identica a tutte le altre schede. */
+.service-grid > .service-card:first-child .service-cover,
+.service-grid > .service-card:first-child:hover .service-cover,
+.service-grid > .service-card:first-child:focus-within .service-cover {
+  display:block !important; height:248px !important; min-height:248px !important; max-height:248px !important;
+  width:100% !important; aspect-ratio:auto !important; background:transparent !important; overflow:hidden !important;
+}
+.service-grid > .service-card:first-child .service-cover picture {
+  display:block !important; width:100% !important; height:100% !important;
+}
+.service-grid > .service-card:first-child .service-cover img,
+.service-grid > .service-card:first-child:hover .service-cover img,
+.service-grid > .service-card:first-child:focus-within .service-cover img {
+  display:block !important; width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:50% 50% !important;
+  transform:none !important; filter:grayscale(1) contrast(1.035) !important;
+}
+.feature .feature-photo {
+  background-image:url('assets/sicurezza-approccio.webp') !important;
+  background-size:cover !important; background-position:50% 48% !important;
+  background-repeat:no-repeat !important; background-color:#202020 !important;
+  filter:grayscale(1) !important;
+}
+@media (max-width:900px) {
+  .service-grid > .service-card:first-child .service-cover,
+  .service-grid > .service-card:first-child:hover .service-cover {height:228px !important; min-height:228px !important; max-height:228px !important;}
+  .feature .feature-photo {background-position:50% 43% !important;}
+}
+@media (max-width:600px) {
+  .service-grid > .service-card:first-child .service-cover,
+  .service-grid > .service-card:first-child:hover .service-cover {height:230px !important; min-height:230px !important; max-height:230px !important;}
+  .feature .feature-photo {background-position:50% 37% !important;}
+}
+
+/* Versione consolidata: nastro scuro, titoli senza numerazioni e CTA raggiungibili. */
+.marquee{background:#0b0e12!important;color:#f7f9fc!important;}
+.marquee .track,.marquee .track span{color:#f7f9fc!important;opacity:1!important;}
+.feature .value{grid-template-columns:1fr!important;gap:0!important;}
+.feature .value>div{min-width:0;}
+.card-top .service-arrow{pointer-events:auto!important;cursor:pointer!important;}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none!important;}}
+
+/* Definitive security imagery: no contain/letterboxing, no side strips. */
+.service-grid > .service-card:first-child .service-cover,
+.service-grid > .service-card:first-child .service-cover picture{
+  display:block!important;width:100%!important;overflow:hidden!important;
+  background:#d5d8da!important;
+}
+.service-grid > .service-card:first-child .service-cover img,
+.service-grid > .service-card:first-child:hover .service-cover img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:50% 40%!important;
+  transform:none!important;filter:grayscale(1) contrast(1.08)!important;
+}
+.feature{align-items:stretch!important;}
+.feature .feature-photo{
+  position:relative!important;display:block!important;align-self:stretch!important;
+  width:100%!important;height:100%!important;min-height:730px!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+  background-image:none!important;background-color:#202020!important;
+}
+.feature .feature-photo img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:48% 45%!important;filter:grayscale(1) contrast(1.07);
+}
+@media(max-width:900px){
+  .feature .feature-photo{height:430px!important;min-height:430px!important;align-self:auto!important;}
+  .feature .feature-photo img{object-position:center 42%!important;}
+}
+@media(max-width:600px){
+  .feature .feature-photo{height:360px!important;min-height:360px!important;}
+  .feature .feature-photo img{object-position:center 40%!important;}
+}
+
+
+/* 2026-12-04: Quinta area e fotografia approccio senza bande nere */
+.feature{align-items:stretch!important;grid-template-columns:1fr 1fr!important;}
+.feature .feature-photo.feature-photo--cover{
+ position:relative!important;display:block!important;align-self:stretch!important;
+ min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ background:transparent!important;filter:none!important;aspect-ratio:auto!important;
+}
+.feature .feature-photo.feature-photo--cover img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:49% 49%!important;
+ filter:grayscale(1) contrast(1.055)!important;
+}
+.feature .feature-copy{min-width:0!important;padding-top:clamp(54px,5vw,82px)!important;padding-bottom:clamp(54px,5vw,82px)!important;}
+.feature .feature-copy h2{margin-top:30px!important;}
+.service-grid>.service-card .service-cover{width:100%!important;}
+.service-grid>.service-card .service-cover>img,.service-grid>.service-card .service-cover picture img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+}
+.service-course .service-cover img{filter:grayscale(1) brightness(1.08) contrast(.86)!important;}
+.service-course .service-body{background:#e8e8e5!important;}
+.service-upcoming .service-arrow{color:#59718b!important;}
+.service-course .service-body p{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;}
+@media (min-width:901px){.service-grid>.service-course{grid-column:1/-1;display:grid!important;grid-template-columns:42% 1fr;min-height:0!important;}
+ .service-grid>.service-course .service-cover{height:100%!important;min-height:280px!important;max-height:none!important;}
+ .service-grid>.service-course .service-body{min-height:280px!important;padding:28px 34px!important;}
+}
+@media (max-width:900px){
+ .feature{grid-template-columns:1fr!important;}
+ .feature .feature-photo.feature-photo--cover{height:380px!important;min-height:380px!important;}
+ .feature .feature-photo.feature-photo--cover img{object-position:center 40%!important;}
+ .service-grid>.service-course{grid-column:auto;}
+}
+@media (max-width:600px){
+ .feature .feature-photo.feature-photo--cover{height:300px!important;min-height:300px!important;}
+ .feature .feature-photo.feature-photo--cover img{object-position:52% 42%!important;}
+ .service-grid>.service-course .service-cover{height:230px!important;min-height:230px!important;max-height:230px!important;}
+ .service-grid>.service-course .service-body{min-height:0!important;}
+}
+
+/* Dati societari footer */
+.footer-company{font-size:11px;line-height:1.75;letter-spacing:.02em;overflow-wrap:anywhere;}
+.footer-company a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.contact-details span{display:block;overflow-wrap:anywhere;line-height:1.55;}
