@@ -54,3 +54,25 @@ $$('a[data-service]').forEach(link=>link.addEventListener('click',()=>{
 // Il form utilizza una normale POST verso FormSubmit. Non bloccare l'invio.
 // La validazione dei campi obbligatori è gestita dal browser (HTML5).
 })();
+
+
+// WhatsApp: apertura controllata e senza cookie di terze parti.
+(() => {
+  const trigger = document.getElementById('gs-whatsapp-trigger');
+  const panel = document.getElementById('gs-whatsapp-panel');
+  const close = document.getElementById('gs-whatsapp-close');
+  if (!trigger || !panel || !close) return;
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    trigger.setAttribute('aria-label', open ? 'Chiudi contatto WhatsApp' : 'Apri contatto WhatsApp');
+  };
+  trigger.addEventListener('click', () => setOpen(panel.hidden));
+  close.addEventListener('click', () => { setOpen(false); trigger.focus(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {setOpen(false); trigger.focus();}
+  });
+  document.addEventListener('click', (event) => {
+    if (!panel.hidden && !event.target.closest('#gs-whatsapp')) setOpen(false);
+  });
+})();
