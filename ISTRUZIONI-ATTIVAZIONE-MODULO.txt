@@ -1,0 +1,13 @@
+GENERAL SOLUTIONS — ATTIVAZIONE MODULO CONTATTI SU GITHUB PAGES
+
+1) Carica i file aggiornati (index.html, script.js, privacy.html, cookie.html).
+2) Apri https://generalsolutions.it/#contatti e compila una richiesta di prova.
+3) Il sito invia una richiesta POST a FormSubmit.co (servizio esterno, non GitHub).
+4) Al primo utilizzo FormSubmit invia a amm.generalsolutions@gmail.com un messaggio di attivazione.
+5) Apri la casella, controlla anche Spam, quindi conferma l’attivazione del modulo.
+6) Invia una SECONDA richiesta di prova e controlla che arrivi alla casella.
+
+Finche' non confermi l'attivazione, il modulo NON e' pienamente operativo.
+FormSubmit puo' mostrare un controllo reCAPTCHA; e' normale.
+La verifica definitiva richiede un test online reale; non e' stata eseguita una consegna effettiva.
+I dati vengono trattati da un terzo: verifica informativa privacy, DPA/ruoli e trasferimenti prima della pubblicazione definitiva.
