@@ -1,0 +1,7 @@
+Correzione Jotform — 07/12/2026
+
+Sostituire index.html e styles.css nel repository, poi Commit e Push.
+
+Il contenitore esterno non aggiunge più bordi/margini e applica un ritaglio sperimentale di 62px alla fascia finale dell’iframe. La scritta Jotform prevista dal piano gratuito potrebbe continuare ad apparire su qualche schermo, o il ritaglio potrebbe interferire con la schermata di conferma. Verificare su desktop e telefono sia l’invio sia il messaggio di conferma.
+
+Per rimuovere ufficialmente il branding serve un piano Jotform che lo preveda.
