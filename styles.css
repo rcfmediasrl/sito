@@ -709,17 +709,38 @@ body{background:#fff;color:var(--ink)}
   .contact .jotform-form-intro p { font-size: 13px; }
 }
 
-/* Tentativo ritaglio esclusivamente della fascia inferiore Jotform.
-   L'iframe resta a dimensionamento automatico e l'invio non viene intercettato.
-   Se il fornitore cambia layout, rimuovere questa sezione. */
-#gs-jotform-auto {
+/* 07/12 — modulo Jotform: pannello senza cornici e doppi margini. */
+.contact .jotform-form-wrap {
+  padding: 18px 0 14px !important;
+  min-width: 0;
   overflow: hidden !important;
-  display: flow-root;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
-#gs-jotform-auto > iframe,
+.contact .jotform-form-intro,
+.contact .jotform-service-hint,
+.contact .jotform-privacy-note { margin-left: 8px; margin-right: 8px; }
+#gs-jotform-auto {
+  display: flow-root;
+  overflow: hidden !important;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+}
 #gs-jotform-auto iframe {
   display: block !important;
-  margin-bottom: -38px !important;
   border: 0 !important;
-  max-width: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 -62px !important;
+  padding: 0 !important;
+}
+@media (max-width:680px) {
+  .contact .jotform-form-wrap { padding: 10px 0 8px !important; }
+  .contact .jotform-form-intro,
+  .contact .jotform-service-hint,
+  .contact .jotform-privacy-note { margin-left: 3px; margin-right: 3px; }
 }
