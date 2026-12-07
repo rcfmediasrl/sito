@@ -1,0 +1,10 @@
+GENERAL SOLUTIONS — AGGIORNAMENTO COLORI, TITOLI E FRECCE
+
+File modificati:
+- index.html: numeri rimossi dalle intestazioni; frecce servizi cliccabili; logo footer HD.
+- styles.css: titoli più grandi; blu più brillante; hover frecce; logo nitido.
+- script.js: il click su una freccia preimposta il servizio nel modulo.
+- assets/logo-footer-hd.png: logo originale ottimizzato, fondo trasparente.
+
+Per aggiornare GitHub caricare questi 4 file mantenendo la sottocartella assets.
+Il modulo rimane in modalità mailto: NON invia automaticamente messaggi da GitHub Pages.
