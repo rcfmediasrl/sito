@@ -1,0 +1,13 @@
+GENERAL SOLUTIONS — MODULO CONTATTI
+
+1. Copia i file nella CARTELLA CORRETTA del repository GitHub Desktop rcfmediasrl/sito, ramo main.
+2. Verifica in GitHub Desktop che index.html risulti nella scheda Changes.
+3. Esegui Commit to main, POI Push origin. Senza Push la versione online non cambia.
+4. Apri https://github.com/rcfmediasrl/sito/blob/main/index.html e cerca GS-FORM-04122026-VERIFICATO.
+5. Se la stringa non compare, hai caricato una versione vecchia o in una cartella diversa.
+6. Controlla GitHub > Settings > Pages: Deploy from a branch, main, /(root) (se hai scelto questo metodo).
+7. Solo DOPO che GitHub è allineato: invia un messaggio di prova da https://generalsolutions.it/#contatti
+8. Per il primo invio, FormSubmit manda un'email di attivazione a amm.generalsolutions@gmail.com. Conferma il link e fai un SECONDO invio di prova. Controlla Spam.
+
+NOTA: aprire index.html con doppio clic (file://) NON è un test valido del modulo; serve il sito HTTPS pubblicato.
+La validazione reale della ricezione delle email richiede accesso alla casella destinataria e non è stata effettuata.
