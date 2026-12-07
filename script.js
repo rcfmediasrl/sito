@@ -39,78 +39,16 @@ const targets=$$('.section-label,.intro h2,.intro-copy>*,.services-head>*,.servi
 targets.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*90+'ms')});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(t=>io.observe(t))}else targets.forEach(t=>t.classList.add('in'));
 
-// Le frecce e i link CTA selezionano il servizio prima di scorrere al form.
-$$('a[data-service]').forEach(link=>link.addEventListener('click',()=>{
- const select=$('#service');
- if(select){
-   const service=link.getAttribute('data-service');
-   if([...select.options].some(option=>option.value===service || option.textContent.trim()===service)){
-     select.value=service;
-     select.dispatchEvent(new Event('change',{bubbles:true}));
-   }
- }
+// Le frecce delle schede portano al modulo Jotform e ricordano il servizio scelto.
+// La selezione va confermata dentro Jotform: non promettiamo preselezioni non configurate nel modulo.
+$$('a[data-service]').forEach(link => link.addEventListener('click', () => {
+  const service = link.getAttribute('data-service') || '';
+  const hint = $('#jotform-service-hint');
+  if (hint && service) {
+    hint.textContent = 'Servizio di interesse: ' + service + '. Selezionalo nel modulo qui sotto.';
+    hint.hidden = false;
+  }
 }));
-
-// Modulo con esito esplicito: niente conferme fittizie né invii silenziosi.
-// Senza JavaScript il form mantiene il POST HTML nativo verso FormSubmit.
-const contactForm = $('#contact-form');
-if (contactForm) {
-  const status = $('#form-status');
-  const submitButton = contactForm.querySelector('button[type="submit"]');
-  const buttonMarkup = submitButton.innerHTML;
-  const showStatus = (message, kind) => {
-    status.textContent = message;
-    status.hidden = false;
-    status.classList.remove('ok', 'error', 'pending');
-    status.classList.add(kind);
-  };
-  contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!contactForm.reportValidity()) return;
-    // Honeypot: un bot non deve vedere un falso messaggio di successo.
-    if ((contactForm.querySelector('[name="_honey"]')?.value || '').trim()) {
-      showStatus('Invio non riuscito. Riprova o contattaci tramite email.', 'error');
-      return;
-    }
-    if (submitButton.disabled) return;
-    submitButton.disabled = true;
-    submitButton.textContent = 'Invio in corso…';
-    showStatus('Sto trasmettendo la richiesta al servizio di recapito…', 'pending');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/amm.generalsolutions@gmail.com', {
-        method: 'POST',
-        body: new FormData(contactForm),
-        headers: { 'Accept': 'application/json' },
-        signal: controller.signal
-      });
-      const raw = await response.text();
-      let result;
-      try { result = JSON.parse(raw); } catch { result = null; }
-      const success = response.ok && (result?.success === true || result?.success === 'true');
-      if (success) {
-        showStatus('Richiesta acquisita dal servizio di invio. Controlla la casella email di General Solutions per verificare la ricezione. Ti risponderemo il prima possibile.', 'ok');
-        contactForm.reset();
-      } else {
-        const details = String(result?.message || result?.error || '').toLowerCase();
-        if (/activat|confirm|verif|email address|not activated/.test(details)) {
-          showStatus('Modulo in attesa di attivazione: apri amm.generalsolutions@gmail.com e conferma l’email inviata da FormSubmit. Poi ripeti l’invio. La richiesta non risulta consegnata.', 'error');
-        } else {
-          showStatus('Il servizio non ha confermato l’invio (codice ' + response.status + '). La richiesta potrebbe non essere arrivata. Riprova più tardi oppure scrivici a amm.generalsolutions@gmail.com.', 'error');
-        }
-      }
-    } catch (error) {
-      showStatus(error?.name === 'AbortError'
-        ? 'Tempo di attesa superato: invio non confermato. Verifica la ricezione prima di riprovare, oppure scrivici a amm.generalsolutions@gmail.com.'
-        : 'Connessione al servizio di invio non riuscita. Non possiamo confermare la consegna; prova con un’altra rete oppure scrivici a amm.generalsolutions@gmail.com.', 'error');
-    } finally {
-      clearTimeout(timer);
-      submitButton.disabled = false;
-      submitButton.innerHTML = buttonMarkup;
-    }
-  });
-}
 })();
 
 
