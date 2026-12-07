@@ -665,3 +665,11 @@ body{background:#fff;color:var(--ink)}
 .gs-whatsapp__link:hover{background:#174879;color:white !important;transform:translateY(-1px);}
 @media (max-width:600px){.gs-whatsapp{right:14px;bottom:14px;}.gs-whatsapp__trigger{width:55px;height:55px;min-height:55px;padding:0;justify-content:center;}.gs-whatsapp__trigger-text{display:none;}.gs-whatsapp__panel{width:min(320px,calc(100vw - 28px));}}
 @media(prefers-reduced-motion:reduce){.gs-whatsapp__trigger,.gs-whatsapp__link{transition:none !important;transform:none !important;}}
+
+/* Form diagnostico 07/12/2026 — feedback leggibile e accessibile */
+#contact-form .form-status {display:block; padding:15px 17px; margin:12px 0; border-radius:5px; font-size:14px; line-height:1.55; border:1px solid #d5dbe2; background:#f3f5f8; color:#1b334d; animation:none}
+#contact-form .form-status[hidden] {display:none}
+#contact-form .form-status.pending {background:#f1f5f9; color:#17365b; border-color:#cbd5e1}
+#contact-form .form-status.ok {background:#eef7f1; color:#1e5135; border-color:#a8d7b8}
+#contact-form .form-status.error {background:#fff4f1; color:#812d22; border-color:#e8bbb1}
+#contact-form button[type=submit]:disabled {opacity:.68; cursor:progress}
