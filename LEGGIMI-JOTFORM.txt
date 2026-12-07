@@ -1,0 +1,18 @@
+GENERAL SOLUTIONS — JOTFORM (07/12/2026)
+
+SOSTITUISCI I SEGUENTI 5 FILE NELLA ROOT DEL REPOSITORY GITHUB:
+- index.html
+- styles.css
+- script.js
+- privacy.html
+- cookie.html
+
+Jotform integrato: https://form.jotform.com/263403462010038
+Modulo: Richiedi informazioni o un preventivo
+
+Per pubblicare: GitHub Desktop > Commit to main > Push origin.
+Poi verifica https://generalsolutions.it/#contatti e invia una richiesta di prova.
+In Jotform: Settings > Emails > Notification Emails, imposta e testa la casella destinataria desiderata.
+Il codice non può verificare da solo la ricezione delle notifiche email.
+Le voci dei servizi cliccate restano evidenziate sopra il modulo e vanno selezionate nel menu Jotform.
+Privacy e cookie policy sono bozze da verificare anche per il fornitore Jotform.
