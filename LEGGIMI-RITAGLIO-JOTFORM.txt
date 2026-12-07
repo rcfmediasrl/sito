@@ -1,0 +1,10 @@
+GENERAL SOLUTIONS — JOTFORM: TENTATIVO RITAGLIO FASCIA FINALE
+
+Modificati solo index.html e styles.css.
+
+La fascia inferiore dell’iframe viene ritagliata di 38px mediante overflow:hidden e margin-bottom negativo.
+Il modulo mantiene il ridimensionamento automatico dell’embed ufficiale.
+Questo NON rimuove il branding dal prodotto Jotform e potrebbe non nasconderlo in tutti i dispositivi; verificare il pulsante INVIA e la pagina di conferma.
+Il servizio Jotform prevede il logo obbligatorio per i piani gratuiti. Valutare i relativi termini prima di pubblicare.
+
+Per ripristinare senza ritaglio, caricare la versione AUTOHEIGHT precedente.
