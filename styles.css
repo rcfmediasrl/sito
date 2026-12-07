@@ -690,3 +690,36 @@ body{background:#fff;color:var(--ink)}
 /* Jotform mobile: altezza sufficiente al modulo completo senza ritagli */
 .gs-jotform-frame { min-height: 780px; border: 0; }
 @media (max-width: 680px) { .gs-jotform-frame { height: 900px !important; min-height: 900px; } }
+
+/* 07/12/2026 — Jotform: embed ufficiale con dimensionamento automatico.
+   Non usare altezze fisse né ritagli che possano coprire il pulsante di invio. */
+.contact .jotform-form-wrap {
+  min-width: 0;
+  overflow: visible !important;
+  padding: clamp(14px, 2vw, 26px);
+}
+.contact .jotform-form-intro { margin-bottom: 4px; }
+.contact .jotform-form-intro p { margin: 5px 0 0; line-height: 1.45; }
+.gs-jotform-auto { min-width: 0; width: 100%; overflow: visible; }
+.gs-jotform-auto iframe { display: block; width: 100%; max-width: 100%; border: 0; }
+.contact .jotform-privacy-note { margin: 5px 0 0; }
+@media (max-width: 680px) {
+  .contact .jotform-form-wrap { padding: 14px 10px; }
+  .contact .jotform-form-intro { margin-bottom: 2px; }
+  .contact .jotform-form-intro p { font-size: 13px; }
+}
+
+/* Tentativo ritaglio esclusivamente della fascia inferiore Jotform.
+   L'iframe resta a dimensionamento automatico e l'invio non viene intercettato.
+   Se il fornitore cambia layout, rimuovere questa sezione. */
+#gs-jotform-auto {
+  overflow: hidden !important;
+  display: flow-root;
+}
+#gs-jotform-auto > iframe,
+#gs-jotform-auto iframe {
+  display: block !important;
+  margin-bottom: -38px !important;
+  border: 0 !important;
+  max-width: 100%;
+}
