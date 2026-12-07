@@ -1,0 +1,12 @@
+GENERAL SOLUTIONS — FIX FORM E DIAGNOSTICA 07/12/2026
+
+1) Caricare index.html, styles.css, script.js NELLA RADICE del repository GitHub (ramo main).
+2) GitHub Desktop: Commit to main, quindi Push origin.
+3) Aprire https://generalsolutions.it/#contatti e fare un invio di prova con dati non sensibili.
+4) Se compare «Modulo in attesa di attivazione», controllare la casella amm.generalsolutions@gmail.com (anche Spam) e aprire il messaggio di FormSubmit per attivare il destinatario.
+5) Ripetere il test e verificare la RICEZIONE effettiva nella posta, non solo il messaggio a schermo.
+
+Il sito ora usa l'endpoint AJAX ufficiale di FormSubmit per leggere e mostrare l'esito.
+Non è stato possibile testare la consegna della posta, che richiede l'attivazione lato destinatario.
+In assenza di JavaScript rimane il modulo HTML standard (POST FormSubmit).
+Privacy: prima della messa in esercizio verificare il corretto rapporto con il fornitore esterno e l'informativa.
