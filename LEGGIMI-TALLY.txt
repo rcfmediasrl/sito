@@ -1,0 +1,14 @@
+GENERAL SOLUTIONS – TALLY
+
+Modulo pubblico: https://tally.so/r/Vp0lbM
+Incorporato nella sezione #contatti con caricamento adattivo.
+
+PER PUBBLICARE: sostituire index.html, script.js, styles.css, privacy.html, cookie.html, senza spostare la cartella assets. Poi Commit to main + Push origin.
+
+ATTENZIONE: aprire l’account Tally, impostare le notifiche email a amm.generalsolutions@gmail.com e fare un invio di prova. Il solo link non attiva automaticamente le notifiche.
+
+Nel modulo Tally, aggiungere un collegamento diretto alla privacy policy: https://generalsolutions.it/privacy.html
+
+Le frecce servizi aprono il modulo e mostrano un promemoria del servizio; la selezione va confermata nel campo dentro Tally.
+
+Informative aggiornate per Tally ma da verificare dal punto di vista legale/GDPR prima della pubblicazione definitiva.
