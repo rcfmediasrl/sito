@@ -673,3 +673,20 @@ body{background:#fff;color:var(--ink)}
 #contact-form .form-status.ok {background:#eef7f1; color:#1e5135; border-color:#a8d7b8}
 #contact-form .form-status.error {background:#fff4f1; color:#812d22; border-color:#e8bbb1}
 #contact-form button[type=submit]:disabled {opacity:.68; cursor:progress}
+
+
+/* Jotform: modulo contatti incorporato, adattivo, senza FormSubmit */
+.contact .jotform-form-wrap { padding: clamp(18px, 2.7vw, 36px); min-width: 0; overflow: hidden; }
+.jotform-form-intro { margin: 0 0 13px; }
+.jotform-form-eyebrow { font-size: 11px; color: #235d9e; font-weight: 750; letter-spacing: .14em; }
+.jotform-form-intro p { margin: 10px 0 0; font-size: 15px; line-height: 1.65; }
+.gs-jotform-frame { display: block; width: 100%; max-width: 100%; min-width: 0; border: 0; background: transparent; }
+.jotform-form-fallback, .jotform-privacy-note { font-size: 12px; line-height: 1.6; margin: 13px 0 0; color: #495b6c; }
+.jotform-form-fallback a, .jotform-privacy-note a { color: #235d9e; text-decoration: underline; text-underline-offset: 3px; }
+.jotform-service-hint { padding: 11px 14px; margin: 12px 0; font-size: 13px; line-height: 1.5; background: #eaf2fa; color: #194879; border-left: 3px solid #235d9e; }
+.jotform-service-hint[hidden] { display: none; }
+@media (max-width: 680px) { .contact .jotform-form-wrap { padding: 14px 12px; } .gs-jotform-frame { min-height: 530px; } }
+
+/* Jotform mobile: altezza sufficiente al modulo completo senza ritagli */
+.gs-jotform-frame { min-height: 780px; border: 0; }
+@media (max-width: 680px) { .gs-jotform-frame { height: 900px !important; min-height: 900px; } }
